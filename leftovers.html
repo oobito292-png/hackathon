@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Leftovers Log</h2>
+<form method="POST" class="mb-4">
+    <input type="text" name="food" class="form-control mb-2" placeholder="Food Item" required>
+    <input type="text" name="quantity" class="form-control mb-2" placeholder="Quantity" required>
+    <input type="text" name="storage" class="form-control mb-2" placeholder="Storage (Fridge/Freezer)" required>
+    <button class="btn btn-light">Add</button>
+</form>
+
+<ul class="list-group">
+{% for item in leftovers %}
+    <li class="list-group-item bg-transparent text-white">
+        {{ item.food }} - {{ item.quantity }} ({{ item.storage }})
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}

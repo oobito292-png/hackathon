@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Food Sharing Board</h2>
+<form method="POST" class="mb-4">
+    <input type="text" name="item" class="form-control mb-2" placeholder="Food Item" required>
+    <input type="text" name="location" class="form-control mb-2" placeholder="Your Location" required>
+    <button class="btn btn-light">Share</button>
+</form>
+
+<ul class="list-group">
+{% for share in shares %}
+    <li class="list-group-item bg-transparent text-white">
+        {{ share.item }} - Location: {{ share.location }}
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}

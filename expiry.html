@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Expiry Tracker</h2>
+<form method="POST" class="mb-4">
+    <input type="text" name="name" class="form-control mb-2" placeholder="Food Name" required>
+    <input type="date" name="expiry_date" class="form-control mb-2" required>
+    <button class="btn btn-light">Add</button>
+</form>
+
+<ul class="list-group">
+{% for item in items %}
+    <li class="list-group-item bg-transparent text-white">
+        {{ item.name }} - Expiry: {{ item.expiry_date }}
+    </li>
+{% endfor %}
+</ul>
+{% endblock %}
+
